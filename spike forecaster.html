@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Improvement: Shortened Meta Description to be under 160 characters -->
+    <meta name="description" content="Spike Forecaster: Zimbabwe’s leading forex & synthetic indices trading. Get signals, expert analysis, Deriv tools, and trading education. Master the market!">
+    <!-- SEO Improvement: Added Canonical Link to prevent duplicate content issues -->
+    <link rel="canonical" href="https://spikeforecaster.co.zw/">
+    <link rel="shortcut icon" href="SFD.png" type="image/x-icon">
+    <title>Junior - Learn Trading and Earn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        deriv: '#ff444f',
+                        weltrade: '#1e40af',
+                        secondary: '#6c757d',
+                        accent: '#23d5ab',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slide-in-right': 'slideInRight 0.6s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'gradient-x': 'gradientX 15s ease infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'typewriter': 'typewriter 4s steps(40) 1s forwards',
+                        'blink-caret': 'blinkCaret 0.75s step-end infinite',
+                    },
+                    transitionProperty: {
+                        'height': 'height',
+                        'spacing': 'margin, padding',
+                    },
+                    fontFamily: {
+                        'display': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+                        'glow': '0 0 20px rgba(93, 92, 222, 0.5)',
+                        'xl-colored': '0 20px 25px -5px rgba(93, 92, 222, 0.1), 0 10px 10px -5px rgba(93, 92, 222, 0.04)',
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Glass morphism and modern effects */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dark .glass {
+            background: rgba(31, 41, 55, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Gradient mesh background */
+        .gradient-mesh {
+            background: linear-gradient(-45deg, #5D5CDE, #ff444f, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientX 15s ease infinite;
+        }
+        
+        @keyframes gradientX {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Fade in up animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Slide in right animation */
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Shimmer effect */
+        @keyframes shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: 200px 0; }
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200px 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        .dark .shimmer {
+            background: linear-gradient(90deg, #374151 25%, #4B5563 50%, #374151 75%);
+            background-size: 200px 100%;
+        }
+        
+        /* Typewriter effect */
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blinkCaret {
+            from, to { border-color: transparent; }
+            50% { border-color: #5D5CDE; }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid #5D5CDE;
+            white-space: nowrap;
+            animation: typewriter 4s steps(40) 1s forwards, blinkCaret 0.75s step-end infinite;
+        }
+        
+        /* Enhanced dropdown styling */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            z-index: 100;
+            border-radius: 0.75rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateY(10px) scale(0.95);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        
+        /* Mobile dropdown menu */
+        .mobile-submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-submenu.open {
+            max-height: 500px;
+        }
+        
+        /* Enhanced card styling with neumorphism */
+        .section-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .section-card:hover::before {
+            left: 100%;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(93, 92, 222, 0.25);
+        }
+        
+        /* Enhanced button animations */
+        .animated-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #000000, #e60808);
+        }
+        
+        .animated-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .animated-btn:hover::before {
+            left: 100%;
+        }
+        
+        .animated-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4);
+        }
+        
+        /* Magnetic button effect */
+        .magnetic-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200px 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        .dark .skeleton {
+            background: linear-gradient(90deg, #374151 25%, #4B5563 50%, #374151 75%);
+            background-size: 200px 100%;
+        }
+        
+     
+        
+        /* Parallax container */
+        .parallax-container {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .parallax-element {
+            transform-origin: center;
+            transition: transform 0.3s ease-out;
+        }
+        
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 16px 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateX(400px);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .dark .toast {
+            background: rgba(31, 41, 55, 0.95);
+            color: white;
+        }
+        
+        /* Glow effect */
+        .glow {
+            box-shadow: 0 0 20px rgba(93, 92, 222, 0.5);
+        }
+        
+        /* Interactive social icons */
+        .social-icon {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-8px) scale(1.1);
+        }
+        
+        .social-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .social-icon:hover::after {
+            opacity: 1;
+        }
+        
+        /* Quiz enhanced styling */
+        .quiz-option {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quiz-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(93, 92, 222, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .quiz-option:hover::before {
+            left: 100%;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(8px);
+            border-color: #5D5CDE;
+        }
+        
+        /* Header glass effect */
+        .header-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dark .header-glass {
+            background: rgba(17, 24, 39, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Smooth reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Interactive underline effect */
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #5D5CDE, #ff444f);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Enhanced step indicators */
+        .step-indicator {
+            position: relative;
+        }
+        
+        .step-indicator::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 20px;
+            height: 2px;
+            background: linear-gradient(90deg, #ff0000, transparent);
+            transform: translateY(-50%);
+        }
+        
+        /* Pulse effect for call-to-action */
+        .pulse-cta {
+            animation: pulseCTA 2s infinite;
+        }
+        
+        @keyframes pulseCTA {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 38, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(93, 92, 222, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(93, 92, 222, 0); }
+        }
+        
+        /* Enhanced form inputs */
+        .enhanced-input {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .enhanced-input:focus {
+            border-color: #df091f;
+            box-shadow: 0 0 0 3px rgba(93, 92, 222, 0.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .section-card:hover {
+                transform: translateY(-4px) scale(1.01);
+            }
+            
+            .animated-btn:hover {
+                transform: translateY(-1px);
+            }
+        }
+    </style>
+<!-- PushAlert -->
+<script type="text/javascript">
+        (function(d, t) {
+                var g = d.createElement(t),
+                s = d.getElementsByTagName(t)[0];
+                g.src = "https://cdn.pushalert.co/integrate_d68da354c2adca598a1642e8c0be07b8.js";
+                s.parentNode.insertBefore(g, s);
+        }(document, "script"));
+</script>
+<!-- End PushAlert --></head>
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 min-h-screen flex flex-col transition-all duration-300 font-display">
+    <!-- Enhanced scroll progress indicator -->
+    <div class="scroll-progress"></div>
+    
+    <!-- Toast notification container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50"></div>
+    
+    <!-- Dark mode detection -->
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+
+    <!-- Enhanced Header with glass morphism -->
+    <header class="sticky top-0 z-50 header-glass border-b border-white/20 dark:border-white/10">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3 group cursor-pointer">
+                <div class="relative">
+                    <i class="fas fa-chart-line text-primary text-2xl transition-transform duration-300 group-hover:rotate-12"></i>
+                    <div class="absolute inset-0 bg-primary/20 rounded-full blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <!-- SEO Improvement: Changed h1 to div to ensure only one h1 on the page -->
+                <div class="text-xl md:text-2xl font-bold"> 
+                    <a href="#" class="nav-link hover:text-primary transition duration-300">SpikeForecaster</a>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <!-- Enhanced dropdown for Trading Education -->
+                <div class="dropdown relative">
+                    <button class="nav-link hover:text-primary transition flex items-center gap-1 group">
+                        Trading Education 
+                        <i class="fas fa-chevron-down text-xs ml-1 transition-transform duration-300 group-hover:rotate-180"></i>
+                    </button>
+                    <div class="dropdown-menu glass py-2 mt-1 rounded-xl">
+                        <a href="#intro" class="block px-6 py-3 hover:bg-white/20 dark:hover:bg-white/10 hover:text-primary transition duration-200 rounded-lg mx-2">
+                            <i class="fas fa-book-open mr-2"></i>Introduction
+                        </a>
+                        <a href="#basics" class="block px-6 py-3 hover:bg-white/20 dark:hover:bg-white/10 hover:text-primary transition duration-200 rounded-lg mx-2">
+                            <i class="fas fa-chalkboard-teacher mr-2"></i>Trading Basics
+                        </a>
+                        <a href="#strategies" class="block px-6 py-3 hover:bg-white/20 dark:hover:bg-white/10 hover:text-primary transition duration-200 rounded-lg mx-2">
+                            <i class="fas fa-chess mr-2"></i>Strategies
+                        </a>
+                        <a href="#quiz" class="block px-6 py-3 hover:bg-white/20 dark:hover:bg-white/10 hover:text-primary transition duration-200 rounded-lg mx-2">
+                            <i class="fas fa-brain mr-2"></i>Test Your Knowledge
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Enhanced navigation links -->
+                <a class='nav-link hover:text-primary transition duration-200 relative group' href='/articles'>
+                    <span>Articles</span>
+                </a>
+                
+                <a class='nav-link hover:text-primary transition duration-200 relative group' href='/about'>
+                    <span>About Us</span>
+                </a>
+                <a class='nav-link hover:text-primary transition duration-200 relative group' href='/advanced-strategies'>
+                    <span>Advanced Strategies</span>
+                </a>
+                <a class='nav-link hover:text-primary transition duration-200 relative group' href='/ai-analysis'>
+                    <span>AI Analysis</span>
+                </a>
+                <a class='nav-link hover:text-primary transition duration-200 relative group' href='/contact'>
+                    <span>Contact</span>
+                </a>
+                
+               
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-2xl hover:text-primary transition-colors duration-300 relative group">
+                <i class="fas fa-bars transition-transform duration-300 group-hover:scale-110"></i>
+            </button>
+        </div>
+        <!-- Enhanced mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass px-4 py-2 mx-4 mb-4 rounded-xl">
+            <div class="flex flex-col space-y-3 py-2">
+                <!-- Mobile dropdown menu -->
+                <div class="mobile-dropdown">
+                    <button id="mobile-dropdown-button" class="flex justify-between items-center w-full hover:text-primary transition-colors duration-300 group">
+                        <span>Trading Education</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300 group-hover:rotate-180"></i>
+                    </button>
+                    <div id="mobile-submenu" class="mobile-submenu pl-4 space-y-2 mt-2">
+                        <a href="#intro" class="block py-2 hover:text-primary transition-colors duration-300">
+                            <i class="fas fa-book-open mr-2"></i>Introduction
+                        </a>
+                        <a href="#basics" class="block py-2 hover:text-primary transition-colors duration-300">
+                            <i class="fas fa-chalkboard-teacher mr-2"></i>Trading Basics
+                        </a>
+                        <a href="#strategies" class="block py-2 hover:text-primary transition-colors duration-300">
+                            <i class="fas fa-chess mr-2"></i>Strategies
+                        </a>
+                        <a href="#quiz" class="block py-2 hover:text-primary transition-colors duration-300">
+                            <i class="fas fa-brain mr-2"></i>Test Your Knowledge
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Enhanced mobile menu items -->
+                <a class='hover:text-primary transition-colors duration-300 py-1' href='/articles'>
+                    <i class="fas fa-user-plus mr-2"></i>Articles
+                </a>
+                <a class='hover:text-primary transition-colors duration-300 py-1' href='/about'>
+                    <i class="fas fa-info-circle mr-2"></i>About Us
+                </a>
+                <a class='hover:text-primary transition-colors duration-300 py-1' href='/advanced-strategies'>
+                    <i class="fas fa-chart-bar mr-2"></i>Advanced Strategies
+                </a>
+                <a class='hover:text-primary transition-colors duration-300 py-1' href='/ai-analysis'>
+                    <i class="fas fa-robot mr-2"></i>AI Analysis
+                </a>
+                <a class='hover:text-primary transition-colors duration-300 py-1' href='/contact'>
+                    <i class="fas fa-envelope mr-2"></i>Contact
+                </a>
+                
+               
+            </div
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <!-- Enhanced Hero section with gradient mesh background -->
+        <section class="py-12 md:py-20 text-center relative overflow-hidden">
+            <!-- Animated gradient background -->
+            <div class="absolute inset-0 gradient-mesh opacity-10 -z-10"></div>
+            
+            <!-- Floating decorative elements -->
+            <div class="absolute top-10 left-10 w-20 h-20 bg-primary/20 rounded-full blur-xl float" style="animation-delay: 0s;"></div>
+            <div class="absolute top-20 right-20 w-32 h-32 bg-deriv/20 rounded-full blur-xl float" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-20 left-20 w-24 h-24 bg-accent/20 rounded-full blur-xl float" style="animation-delay: 4s;"></div>
+            
+            <div class="relative z-10 parallax-container">
+                <div class="parallax-element reveal">
+                    <!-- This is now the single H1 tag for the page -->
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Learn to Trade. Earn with 
+                        <span class="text-deriv relative inline-block">
+                            <span class="">Trusted Brokers</span>
+                            <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 100 8" preserveAspectRatio="none">
+                                <path d="M0,5 Q50,0 100,5" stroke="#ff444" stroke-width="2" fill="none"/>
+                            </svg>
+                        </span>
+                    </h1>
+                </div>
+                
+                <div class="reveal" style="animation-delay: 0.3s;">
+                    <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-gray-700 dark:text-gray-300">
+                        Master the essentials of trading and start your journey with trusted brokers. 
+                        <span class="text-primary font-semibold">Join thousands of successful traders!</span>
+                    </p>
+                </div>
+                
+                <div class="reveal flex flex-col sm:flex-row justify-center gap-4" style="animation-delay: 0.6s;">
+                    <a href="#intro" class="animated-btn magnetic-btn bg-gradient-to-r from-primary to-deriv text-white py-4 px-8 rounded-xl font-semibold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 group">
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-graduation-cap mr-2 group-hover:rotate-12 transition-transform duration-300"></i> 
+                            Start Learning
+                        </span>
+                    </a>
+                    <a href="#broker-setup" class="animated-btn magnetic-btn bg-gradient-to-r from-primary to-deriv text-white py-4 px-8 rounded-xl font-semibold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 group">
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-user-plus mr-2 group-hover:bounce transition-transform duration-300"></i> 
+                            Account Setup Guide
+                        </span>
+                    </a>
+                </div>
+                
+                <!-- Broker Selection Buttons -->
+                <div class="reveal flex flex-col sm:flex-row justify-center gap-4 mt-6" style="animation-delay: 0.8s;">
+                    <a href="https://partners.deriv.com/rx?sidc=A68EB968-FA29-43C3-941B-9878D6690050&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU43698" target="_blank" class="animated-btn magnetic-btn bg-deriv text-white py-4 px-8 rounded-xl font-semibold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 group pulse-cta">
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-rocket mr-2 group-hover:rotate-12 transition-transform duration-300"></i> 
+                            Trade with Deriv
+                        </span>
+                    </a>
+                    <a href="https://gowt.net/ib70176" target="_blank" class="animated-btn magnetic-btn bg-gradient-to-r from-blue-600 to-blue-800 text-white py-4 px-8 rounded-xl font-semibold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 group pulse-cta">
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-chart-line mr-2 group-hover:rotate-12 transition-transform duration-300"></i> 
+                            Trade with Weltrade
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- New section for the image -->
+        <section class="py-12 text-center reveal">
+            <a href="https://partners.deriv.com/rx?sidc=A68EB968-FA29-43C3-941B-9878D6690050&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU43698" target="_blank" class="block w-full max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                <!-- IMPORTANT: Replace 'path/to/your/image.jpg' with the actual URL of your image -->
+                <img src="milk.png" alt="Let's Milk the Market - Spike Forecaster" class="w-full h-auto object-cover rounded-2xl">
+            </a>
+        </section>
+
+        <!-- Enhanced Side navigation for larger screens -->
+        <div class="hidden lg:flex fixed left-4 top-1/2 transform -translate-y-1/2 flex-col space-y-6 z-40">
+            <a href="#intro" class="section-nav-item group flex items-center">
+                <div class="w-4 h-4 rounded-full bg-gray-300 dark:bg-gray-700 group-hover:bg-primary transition-all duration-300 group-hover:scale-125" data-section="intro"></div>
+                <span class="absolute left-8 px-3 py-2 rounded-lg glass shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 text-sm whitespace-nowrap transform translate-x-2 group-hover:translate-x-0">Introduction</span>
+            </a>
+            <a href="#basics" class="section-nav-item group flex items-center">
+                <div class="w-4 h-4 rounded-full bg-gray-300 dark:bg-gray-700 group-hover:bg-primary transition-all duration-300 group-hover:scale-125" data-section="basics"></div>
+                <span class="absolute left-8 px-3 py-2 rounded-lg glass shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 text-sm whitespace-nowrap transform translate-x-2 group-hover:translate-x-0">Trading Basics</span>
+            </a>
+            <a href="#strategies" class="section-nav-item group flex items-center">
+                <div class="w-4 h-4 rounded-full bg-gray-300 dark:bg-gray-700 group-hover:bg-primary transition-all duration-300 group-hover:scale-125" data-section="strategies"></div>
+                <span class="absolute left-8 px-3 py-2 rounded-lg glass shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 text-sm whitespace-nowrap transform translate-x-2 group-hover:translate-x-0">Strategies</span>
+            </a>
+            <a href="#quiz" class="section-nav-item group flex items-center">
+                <div class="w-4 h-4 rounded-full bg-gray-300 dark:bg-gray-700 group-hover:bg-primary transition-all duration-300 group-hover:scale-125" data-section="quiz"></div>
+                <span class="absolute left-8 px-3 py-2 rounded-lg glass shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 text-sm whitespace-nowrap transform translate-x-2 group-hover:translate-x-0">Quiz</span>
+            </a>
+            <a href="#broker-setup" class="section-nav-item group flex items-center">
+                <div class="w-4 h-4 rounded-full bg-gray-300 dark:bg-gray-700 group-hover:bg-primary transition-all duration-300 group-hover:scale-125" data-section="broker-setup"></div>
+                <span class="absolute left-8 px-3 py-2 rounded-lg glass shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 text-sm whitespace-nowrap transform translate-x-2 group-hover:translate-x-0">Broker Setup Guide</span>
+            </a>
+            <a href="#start-trading" class="section-nav-item group flex items-center">
+                <div class="w-4 h-4 rounded-full bg-gray-300 dark:bg-gray-700 group-hover:bg-primary transition-all duration-300 group-hover:scale-125" data-section="start-trading"></div>
+                <span class="absolute left-8 px-3 py-2 rounded-lg glass shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 text-sm whitespace-nowrap transform translate-x-2 group-hover:translate-x-0">Start Trading</span>
+            </a>
+        </div>
+
+        <!-- Enhanced Introduction section -->
+        <section id="intro" class="py-12 scroll-mt-20">
+            <div class="reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 border-b-2 border-gradient-to-r from-primary to-deriv pb-4 flex items-center">
+                    <div class="relative mr-4">
+                        <i class="fas fa-book-open text-primary text-2xl"></i>
+                        <div class="absolute inset-0 bg-primary/20 rounded-full blur-lg"></div>
+                    </div>
+                    Introduction to Trading
+                </h2>
+            </div>
+            
+            <div class="space-y-8">
+                <div class="glass p-8 rounded-2xl shadow-xl section-card reveal">
+                    <h3 class="text-2xl font-semibold mb-4 flex items-center">
+                        <span class="bg-gradient-to-r from-primary to-purple-600 text-white p-3 rounded-2xl mr-4 shadow-lg">
+                            <i class="fas fa-question"></i>
+                        </span>
+                        What is Trading?
+                    </h3>
+                    <p class="mb-4 text-lg leading-relaxed">Trading involves buying and selling financial instruments like stocks, currencies, commodities, and derivatives to generate profit from price movements.</p>
+                    <p class="text-gray-600 dark:text-gray-400">Unlike long-term investing, trading often focuses on shorter timeframes and more frequent transactions to capitalize on market volatility.</p>
+                    
+                    <!-- Enhanced visual element -->
+                    <div class="mt-6 p-4 bg-gradient-to-r from-primary/10 to-deriv/10 rounded-xl border border-primary/20">
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                            <span class="font-medium">Pro Tip:</span>
+                            <span class="ml-2">Start with demo accounts to practice without financial risk!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl shadow-xl section-card reveal">
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center">
+                        <span class="bg-gradient-to-r from-primary to-purple-600 text-white p-3 rounded-2xl mr-4 shadow-lg">
+                            <i class="fas fa-globe"></i>
+                        </span>
+                        Key Markets for Beginners
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="border-2 border-transparent hover:border-primary rounded-2xl p-6 glass transition-all duration-300 group hover:shadow-xl">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-money-bill-wave text-green-500 text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-lg">Forex</h4>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400">Currency exchange market with high liquidity and 24/5 availability.</p>
+                            <div class="mt-4 text-sm text-primary font-medium">
+                                <i class="fas fa-chart-line mr-1"></i>
+                                $6.6 trillion daily volume
+                            </div>
+                        </div>
+                        
+                        <div class="border-2 border-transparent hover:border-primary rounded-2xl p-6 glass transition-all duration-300 group hover:shadow-xl">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-chart-line text-blue-500 text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-lg">Stocks</h4>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400">Shares of publicly traded companies that fluctuate in value.</p>
+                            <div class="mt-4 text-sm text-primary font-medium">
+                                <i class="fas fa-building mr-1"></i>
+                                50,000+ companies worldwide
+                            </div>
+                        </div>
+                        
+                        <div class="border-2 border-transparent hover:border-primary rounded-2xl p-6 glass transition-all duration-300 group hover:shadow-xl">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-oil-can text-yellow-500 text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-lg">Commodities</h4>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400">Physical goods like gold, oil, and agricultural products.</p>
+                            <div class="mt-4 text-sm text-primary font-medium">
+                                <i class="fas fa-seedling mr-1"></i>
+                                Essential raw materials
+                            </div>
+                        </div>
+                        
+                        <div class="border-2 border-transparent hover:border-primary rounded-2xl p-6 glass transition-all duration-300 group hover:shadow-xl">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-signal text-purple-500 text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-lg">Indices</h4>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400">Baskets of stocks representing market segments or entire markets.</p>
+                            <div class="mt-4 text-sm text-primary font-medium">
+                                <i class="fas fa-layer-group mr-1"></i>
+                                Diversified exposure
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Trading Basics section -->
+        <section id="basics" class="py-12 scroll-mt-20">
+            <div class="reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 border-b-2 border-gradient-to-r from-primary to-deriv pb-4 flex items-center">
+                    <div class="relative mr-4">
+                        <i class="fas fa-chalkboard-teacher text-primary text-2xl"></i>
+                        <div class="absolute inset-0 bg-primary/20 rounded-full blur-lg"></div>
+                    </div>
+                    Trading Basics
+                </h2>
+            </div>
+            
+            <div class="space-y-10">
+                <div class="glass p-8 rounded-2xl shadow-xl section-card reveal">
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center">
+                        <span class="bg-gradient-to-r from-primary to-purple-600 text-white p-3 rounded-2xl mr-4 shadow-lg">
+                            <i class="fas fa-book"></i>
+                        </span>
+                        Essential Trading Terminology
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <div class="flex items-start p-4 rounded-xl glass hover:shadow-lg transition-all duration-300 group">
+                                <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-lg">Bull/Bear Market:</span>
+                                    <p class="text-gray-600 dark:text-gray-400 mt-1">Rising/falling market conditions</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start p-4 rounded-xl glass hover:shadow-lg transition-all duration-300 group">
+                                <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-lg">Leverage:</span>
+                                    <p class="text-gray-600 dark:text-gray-400 mt-1">Using borrowed funds to increase trading position size</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start p-4 rounded-xl glass hover:shadow-lg transition-all duration-300 group">
+                                <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-lg">Spread:</span>
+                                    <p class="text-gray-600 dark:text-gray-400 mt-1">Difference between buy and sell prices</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start p-4 rounded-xl glass hover:shadow-lg transition-all duration-300 group">
+                                <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-lg">Margin:</span>
+                                    <p class="text-gray-600 dark:text-gray-400 mt-1">Collateral required to open leveraged positions</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start p-4 rounded-xl glass hover:shadow-lg transition-all duration-300 group">
+                                <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-lg">Stop Loss:</span>
+                                    <p class="text-gray-600 dark:text-gray-400 mt-1">Order to limit potential losses</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start p-4 rounded-xl glass hover:shadow-lg transition-all duration-300 group">
+                                <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-lg">Take Profit:</span>
+                                    <p class="text-gray-600 dark:text-gray-400 mt-1">Order to secure profits at a certain level</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start p-4 rounded-xl glass hover:shadow-lg transition-all duration-300 group">
+                                <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-lg">Liquidity:</span>
+                                    <p class="text-gray-600 dark:text-gray-400 mt-1">How easily an asset can be bought or sold</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start p-4 rounded-xl glass hover:shadow-lg transition-all duration-300 group">
+                                <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-lg">Volatility:</span>
+                                    <p class="text-gray-600 dark:text-gray-400 mt-1">Measure of price fluctuations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl shadow-xl section-card reveal">
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center">
+                        <span class="bg-gradient-to-r from-primary to-purple-600 text-white p-3 rounded-2xl mr-4 shadow-lg">
+                            <i class="fas fa-shield-alt"></i>
+                        </span>
+                        Risk Management
+                    </h3>
+                    <p class="mb-6 text-lg">Effective risk management is crucial for long-term trading success.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start p-6 glass rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+                            <div class="bg-gradient-to-r from-primary to-purple-600 text-white p-4 rounded-2xl mr-6 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-calculator text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2">Position Sizing</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Never risk more than 1-2% of your account on a single trade.</p>
+                                <div class="mt-3 text-sm text-primary font-medium">
+                                    <i class="fas fa-info-circle mr-1"></i>
+                                    This protects your capital from major losses
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-6 glass rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+                            <div class="bg-gradient-to-r from-red-500 to-pink-600 text-white p-4 rounded-2xl mr-6 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-ban text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2">Stop Losses</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Always use stop losses to protect your capital from significant drawdowns.</p>
+                                <div class="mt-3 text-sm text-red-500 font-medium">
+                                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                                    Essential for every trade
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-6 glass rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+                            <div class="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-4 rounded-2xl mr-6 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-balance-scale text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2">Risk-Reward Ratio</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Aim for trades with a favorable risk-reward ratio (at least 1:2).</p>
+                                <div class="mt-3 text-sm text-green-500 font-medium">
+                                    <i class="fas fa-chart-line mr-1"></i>
+                                    Higher rewards for lower risks
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Trading Strategies section -->
+        <section id="strategies" class="py-12 scroll-mt-20">
+            <div class="reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 border-b-2 border-gradient-to-r from-primary to-deriv pb-4 flex items-center">
+                    <div class="relative mr-4">
+                        <i class="fas fa-chess text-primary text-2xl"></i>
+                        <div class="absolute inset-0 bg-primary/20 rounded-full blur-lg"></div>
+                    </div>
+                    Trading Strategies
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-8 rounded-2xl shadow-xl section-card reveal group">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-primary to-purple-600 text-white p-4 rounded-2xl mr-4 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-chart-line text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold">Technical Analysis</h3>
+                    </div>
+                    <p class="mb-6 text-gray-600 dark:text-gray-400">Study of price movements using charts and indicators.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Chart patterns (head and shoulders, triangles)</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Support and resistance levels</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Technical indicators (RSI, MACD, Moving Averages)</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Trend analysis and identification</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-6 p-4 bg-gradient-to-r from-primary/10 to-purple-600/10 rounded-xl border border-primary/20">
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-star text-yellow-500 mr-2"></i>
+                            <span class="font-medium">Best for:</span>
+                            <span class="ml-2">Short-term and day trading</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl shadow-xl section-card reveal group">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-blue-500 to-cyan-600 text-white p-4 rounded-2xl mr-4 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-newspaper text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold">Fundamental Analysis</h3>
+                    </div>
+                    <p class="mb-6 text-gray-600 dark:text-gray-400">Evaluation of economic factors affecting asset prices.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Economic indicators (GDP, inflation, employment)</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Central bank policies and interest rates</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Company earnings and financial health</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Industry trends and market sentiment</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-6 p-4 bg-gradient-to-r from-blue-500/10 to-cyan-600/10 rounded-xl border border-blue-500/20">
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-star text-yellow-500 mr-2"></i>
+                            <span class="font-medium">Best for:</span>
+                            <span class="ml-2">Long-term investing strategies</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl shadow-xl section-card reveal group">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-orange-500 to-red-600 text-white p-4 rounded-2xl mr-4 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold">Day Trading</h3>
+                    </div>
+                    <p class="mb-6 text-gray-600 dark:text-gray-400">Opening and closing positions within the same trading day.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Quick decision-making based on short-term movements</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Requires active monitoring of markets</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Focus on high-liquidity assets</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Usually employs technical analysis and chart patterns</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-6 p-4 bg-gradient-to-r from-orange-500/10 to-red-600/10 rounded-xl border border-orange-500/20">
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-exclamation-triangle text-yellow-500 mr-2"></i>
+                            <span class="font-medium">Difficulty:</span>
+                            <span class="ml-2">High - requires experience</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl shadow-xl section-card reveal group">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-4 rounded-2xl mr-4 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-calendar-week text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold">Swing Trading</h3>
+                    </div>
+                    <p class="mb-6 text-gray-600 dark:text-gray-400">Holding positions for several days to capture 'swings' in price.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Less time-intensive than day trading</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Combines technical and fundamental analysis</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Focus on medium-term price movements</span>
+                        </li>
+                        <li class="flex items-start group/item">
+                            <i class="fas fa-angle-right text-primary mr-3 mt-1 group-hover/item:translate-x-1 transition-transform duration-300"></i>
+                            <span>Can be suitable for beginners with limited time</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-6 p-4 bg-gradient-to-r from-green-500/10 to-emerald-600/10 rounded-xl border border-green-500/20">
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-thumbs-up text-green-500 mr-2"></i>
+                            <span class="font-medium">Recommended for:</span>
+                            <span class="ml-2">Beginners with limited time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Quiz section -->
+        <section id="quiz" class="py-12 scroll-mt-20">
+            <div class="reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 border-b-2 border-gradient-to-r from-primary to-deriv pb-4 flex items-center">
+                    <div class="relative mr-4">
+                        <i class="fas fa-brain text-primary text-2xl"></i>
+                        <div class="absolute inset-0 bg-primary/20 rounded-full blur-lg"></div>
+                    </div>
+                    Test Your Knowledge
+                </h2>
+            </div>
+            
+            <div class="glass p-8 rounded-2xl shadow-xl reveal">
+                <div id="quiz-container">
+                    <div id="question-container" class="mb-8">
+                        <h3 class="text-xl md:text-2xl font-semibold mb-6 glass p-6 rounded-2xl" id="question">Loading question...</h3>
+                        <div id="options-container" class="space-y-4">
+                            <!-- Options will be loaded here -->
+                        </div>
+                    </div>
+                    <div id="result-container" class="hidden mb-6 p-6 rounded-2xl"></div>
+                    <div class="flex justify-between items-center">
+                        <button id="prev-btn" class="magnetic-btn bg-gray-300 dark:bg-gray-700 px-6 py-3 rounded-xl disabled:opacity-50 hover:bg-gray-400 dark:hover:bg-gray-600 transition-all duration-300 flex items-center group">
+                            <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform duration-300"></i> Previous
+                        </button>
+                        <div class="glass px-6 py-3 rounded-full font-bold text-lg">
+                            <span id="current-question">1</span>/<span id="total-questions">5</span>
+                        </div>
+                        <button id="next-btn" class="animated-btn magnetic-btn text-white px-6 py-3 rounded-xl transition-all duration-300 flex items-center group">
+                            Next <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="quiz-results" class="hidden text-center py-8">
+                    <div class="mb-8">
+                        <div class="w-24 h-24 bg-gradient-to-r from-primary to-deriv rounded-full flex items-center justify-center mx-auto mb-4 shadow-xl">
+                            <i class="fas fa-award text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6">Quiz Complete!</h3>
+                    <p class="text-xl mb-6">Your score: <span id="score-display" class="font-bold text-primary text-2xl glow">0/5</span></p>
+                    <div id="score-message" class="mb-8 p-6 rounded-2xl"></div>
+                    <button id="restart-quiz" class="animated-btn magnetic-btn text-white px-8 py-4 rounded-xl transition-all duration-300 flex items-center mx-auto group">
+                        <i class="fas fa-redo mr-2 group-hover:rotate-180 transition-transform duration-300"></i> Restart Quiz
+                    </button>
+                    <div class="mt-10 p-6 glass rounded-2xl">
+                        <p class="mb-6 text-lg">Ready to apply your knowledge?</p>
+                        <a href="#broker-setup" class="animated-btn magnetic-btn bg-deriv text-white py-4 px-8 rounded-xl font-semibold transition-all duration-300 inline-flex items-center group">
+                            <i class="fas fa-user-plus mr-2 group-hover:bounce transition-transform duration-300"></i>
+                            Set Up Your Trading Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Broker Account Setup Guide -->
+        <section id="broker-setup" class="py-12 scroll-mt-20">
+            <div class="reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 border-b-2 border-gradient-to-r from-primary to-deriv pb-4 flex items-center">
+                    <div class="relative mr-4">
+                        <i class="fas fa-user-plus text-primary text-2xl"></i>
+                        <div class="absolute inset-0 bg-primary/20 rounded-full blur-lg"></div>
+                    </div>
+                    Broker Account Setup Guide
+                </h2>
+            </div>
+            
+            <!-- Broker Selection -->
+            <div class="mb-8 reveal">
+                <div class="flex flex-wrap border-b-2 border-gray-200 dark:border-gray-700 glass rounded-t-2xl p-2">
+                    <button class="broker-tab px-6 py-4 font-medium text-sm sm:text-base border-b-4 border-primary text-primary rounded-lg m-1 transition-all duration-300" data-target="deriv">
+                        <i class="fas fa-rocket mr-2"></i> Deriv
+                    </button>
+                    <button class="broker-tab px-6 py-4 font-medium text-sm sm:text-base border-b-4 border-transparent hover:text-weltrade hover:border-weltrade/50 rounded-lg m-1 transition-all duration-300" data-target="weltrade">
+                        <i class="fas fa-chart-line mr-2"></i> Weltrade
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Deriv Setup Content -->
+            <div id="deriv-content" class="broker-content active glass rounded-2xl shadow-xl p-8">
+                <h3 class="text-3xl font-bold mb-6 text-deriv flex items-center">
+                    <div class="w-12 h-12 bg-gradient-to-r from-deriv to-red-600 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-rocket text-white"></i>
+                    </div>
+                    Deriv Account Setup
+                </h3>
+                <p class="mb-8 text-lg leading-relaxed">Deriv is a licensed and regulated broker offering a wide range of trading instruments and platforms. Follow these steps to set up your account:</p>
+                
+                <div class="step-container">
+                    <div class="step relative pl-16 pb-10">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gradient-to-r from-deriv to-red-600 text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-lg">1</div>
+                        <h4 class="text-2xl font-semibold mb-4">Create Your Account</h4>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Visit <a href="https://partners.deriv.com/rx?sidc=A68EB968-FA29-43C3-941B-9878D6690050&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU43698" target="_blank" class="text-deriv hover:underline font-semibold">Deriv.com</a> and click "Sign up".</p>
+                        <ul class="space-y-2 mb-4 pl-5">
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-3"></i>Enter your email address</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-3"></i>Create a strong password</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-3"></i>Choose your country and currency</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-3"></i>Verify your email address</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step relative pl-16 pb-10">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gradient-to-r from-deriv to-red-600 text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-lg">2</div>
+                        <h4 class="text-2xl font-semibold mb-4">Complete Account Verification</h4>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Upload required documents for identity verification:</p>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="glass p-4 rounded-xl">
+                                <h5 class="font-bold mb-2">Proof of Identity</h5>
+                                <p class="text-sm">Passport, National ID, or Driver's License</p>
+                            </div>
+                            <div class="glass p-4 rounded-xl">
+                                <h5 class="font-bold mb-2">Proof of Address</h5>
+                                <p class="text-sm">Utility bill or bank statement (under 6 months)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step relative pl-16 pb-10">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gradient-to-r from-deriv to-red-600 text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-lg">3</div>
+                        <h4 class="text-2xl font-semibold mb-4">Choose Your Platform</h4>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Select from multiple trading platforms:</p>
+                        <ul class="space-y-2 mb-4 pl-5">
+                            <li class="flex items-start"><i class="fas fa-desktop text-primary mt-1 mr-3"></i><strong>DTrader:</strong> User-friendly platform for beginners</li>
+                            <li class="flex items-start"><i class="fas fa-chart-line text-primary mt-1 mr-3"></i><strong>DMT5:</strong> Advanced MetaTrader 5 platform</li>
+                            <li class="flex items-start"><i class="fas fa-robot text-primary mt-1 mr-3"></i><strong>DBot:</strong> Automated trading with drag-and-drop interface</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step relative pl-16">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gradient-to-r from-deriv to-red-600 text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-lg">4</div>
+                        <h4 class="text-2xl font-semibold mb-4">Make Your First Deposit</h4>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Fund your account using various payment methods:</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="glass p-4 rounded-xl text-center">
+                                <i class="fas fa-credit-card text-2xl text-blue-500 mb-2"></i>
+                                <p class="text-sm">Credit/Debit Cards</p>
+                            </div>
+                            <div class="glass p-4 rounded-xl text-center">
+                                <i class="fas fa-university text-2xl text-green-500 mb-2"></i>
+                                <p class="text-sm">Bank Transfer</p>
+                            </div>
+                            <div class="glass p-4 rounded-xl text-center">
+                                <i class="fab fa-paypal text-2xl text-blue-600 mb-2"></i>
+                                <p class="text-sm">E-wallets</p>
+                            </div>
+                            <div class="glass p-4 rounded-xl text-center">
+                                <i class="fab fa-bitcoin text-2xl text-yellow-500 mb-2"></i>
+                                <p class="text-sm">Cryptocurrency</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-10 text-center">
+                    <a href="https://partners.deriv.com/rx?sidc=A68EB968-FA29-43C3-941B-9878D6690050&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU43698" target="_blank" class="animated-btn magnetic-btn bg-deriv text-white py-4 px-8 rounded-xl font-semibold transition-all duration-300 shadow-xl hover:shadow-2xl inline-flex items-center group pulse-cta">
+                        <i class="fas fa-rocket mr-2 group-hover:rotate-12 transition-transform duration-300"></i> Open Deriv Account Now
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Weltrade Setup Content -->
+            <div id="weltrade-content" class="broker-content glass rounded-2xl shadow-xl p-8 hidden">
+                <h3 class="text-3xl font-bold mb-6 text-weltrade flex items-center">
+                    <div class="w-12 h-12 bg-gradient-to-r from-weltrade to-blue-800 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-chart-line text-white"></i>
+                    </div>
+                    Weltrade Account Setup
+                </h3>
+                <p class="mb-8 text-lg leading-relaxed">Weltrade is an industry-leading forex broker with 18+ years of experience. Follow these steps to set up your account:</p>
+                
+                <div class="step-container">
+                    <div class="step relative pl-16 pb-10">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gradient-to-r from-weltrade to-blue-800 text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-lg">1</div>
+                        <h4 class="text-2xl font-semibold mb-4">Register Your Account</h4>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Visit <a href="https://gowt.net/ib70176" target="_blank" class="text-weltrade hover:underline font-semibold">Weltrade</a> and click "Registration".</p>
+                        <ul class="space-y-2 mb-4 pl-5">
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-3"></i>Create login credentials</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-3"></i>Provide personal information</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-3"></i>Confirm your email address</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-3"></i>Complete profile setup</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step relative pl-16 pb-10">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gradient-to-r from-weltrade to-blue-800 text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-lg">2</div>
+                        <h4 class="text-2xl font-semibold mb-4">Choose Account Type</h4>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Select the account type that suits your trading needs:</p>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="glass p-4 rounded-xl">
+                                <h5 class="font-bold mb-2">Micro Account</h5>
+                                <p class="text-sm">Perfect for beginners with low minimum deposit</p>
+                            </div>
+                            <div class="glass p-4 rounded-xl">
+                                <h5 class="font-bold mb-2">Premium Account</h5>
+                                <p class="text-sm">Advanced features for experienced traders</p>
+                            </div>
+                            <div class="glass p-4 rounded-xl">
+                                <h5 class="font-bold mb-2">Pro Account</h5>
+                                <p class="text-sm">Professional trading with tight spreads</p>
+                            </div>
+                            <div class="glass p-4 rounded-xl">
+                                <h5 class="font-bold mb-2">SyntX Account</h5>
+                                <p class="text-sm">Trade synthetic indices 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step relative pl-16 pb-10">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gradient-to-r from-weltrade to-blue-800 text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-lg">3</div>
+                        <h4 class="text-2xl font-semibold mb-4">Select Trading Platform</h4>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Choose from industry-standard platforms:</p>
+                        <ul class="space-y-2 mb-4 pl-5">
+                            <li class="flex items-start"><i class="fas fa-desktop text-primary mt-1 mr-3"></i><strong>MetaTrader 4:</strong> Popular and user-friendly platform</li>
+                            <li class="flex items-start"><i class="fas fa-chart-line text-primary mt-1 mr-3"></i><strong>MetaTrader 5:</strong> Advanced platform with more features</li>
+                            <li class="flex items-start"><i class="fas fa-globe text-primary mt-1 mr-3"></i><strong>WebTrader:</strong> Trade directly from your browser</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step relative pl-16">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gradient-to-r from-weltrade to-blue-800 text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-lg">4</div>
+                        <h4 class="text-2xl font-semibold mb-4">Make Your Deposit</h4>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Fund your account with available bonuses:</p>
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <div class="glass p-4 rounded-xl border border-green-500/20">
+                                <h5 class="font-bold mb-2 text-green-600">MICRO100/PREMIUM100/PRO100</h5>
+                                <p class="text-sm">100% deposit bonus for respective account types</p>
+                            </div>
+                            <div class="glass p-4 rounded-xl border border-blue-500/20">
+                                <h5 class="font-bold mb-2 text-blue-600">SYNTX50</h5>
+                                <p class="text-sm">50% deposit bonus for SyntX accounts</p>
+                            </div>
+                        </div>
+                        <div class="glass p-4 rounded-xl border border-blue-500/20">
+                            <p class="text-sm flex items-center">
+                                <i class="fas fa-clock text-blue-500 mr-2"></i>
+                                <strong>Fast Withdrawals:</strong> Process your withdrawals in just 30 minutes
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-10 text-center">
+                    <a href="https://gowt.net/ib70176" target="_blank" class="animated-btn magnetic-btn bg-gradient-to-r from-weltrade to-blue-800 text-white py-4 px-8 rounded-xl font-semibold transition-all duration-300 shadow-xl hover:shadow-2xl inline-flex items-center group pulse-cta">
+                        <i class="fas fa-chart-line mr-2 group-hover:rotate-12 transition-transform duration-300"></i> Open Weltrade Account Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Start Trading section -->
+        <section id="start-trading" class="py-12 scroll-mt-20">
+            <div class="reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 border-b-2 border-gradient-to-r from-primary to-deriv pb-4 flex items-center">
+                    <div class="relative mr-4">
+                        <i class="fas fa-rocket text-primary text-2xl"></i>
+                        <div class="absolute inset-0 bg-primary/20 rounded-full blur-lg"></div>
+                    </div>
+                    Start Trading with Our Recommended Brokers
+                </h2>
+            </div>
+            
+            <!-- New: Deriv Image Banner -->
+            <div class="my-12 text-center reveal">
+                <a href="https://partners.deriv.com/rx?sidc=A68EB968-FA29-43C3-941B-9878D6690050&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU43698" target="_blank" class="block w-full max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <img src="something_677x381.png" alt="Deriv - Something for every trader" class="w-full h-auto object-cover rounded-2xl">
+                </a>
+                
+            </div>
+            
+
+            <div class="grid md:grid-cols-2 gap-10 mb-16">
+                <!-- Deriv Benefits -->
+                <div class="space-y-8 reveal">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 bg-gradient-to-r from-deriv to-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-rocket text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-semibold text-deriv">Why Choose Deriv?</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex items-start p-6 glass rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+                            <div class="text-deriv mr-6 text-3xl group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2">Wide Range of Markets</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Access to forex, stocks, commodities, synthetic indices and more.</p>
+                                <div class="mt-3 text-sm text-primary font-medium">
+                                    <i class="fas fa-chart-line mr-1"></i>
+                                    200+ trading instruments
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-6 glass rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+                            <div class="text-deriv mr-6 text-3xl group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2">Multiple Platforms</h4>
+                                <p class="text-gray-600 dark:text-gray-400">DTrader, DMT5, DBot, and mobile applications.</p>
+                                <div class="mt-3 text-sm text-primary font-medium">
+                                    <i class="fas fa-desktop mr-1"></i>
+                                    5+ platform options
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-6 glass rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+                            <div class="text-deriv mr-6 text-3xl group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2">Regulated & Secure</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Licensed in multiple jurisdictions worldwide.</p>
+                                <div class="mt-3 text-sm text-primary font-medium">
+                                    <i class="fas fa-shield-alt mr-1"></i>
+                                    25+ years experience
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center pt-6">
+                        <a href="https://partners.deriv.com/rx?sidc=A68EB968-FA29-43C3-941B-9878D6690050&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU43698" target="_blank" class="animated-btn magnetic-btn bg-deriv text-white py-4 px-8 rounded-xl font-semibold transition-all duration-300 shadow-xl hover:shadow-2xl inline-flex items-center group">
+                            <i class="fas fa-rocket mr-2 group-hover:rotate-12 transition-transform duration-300"></i> Trade with Deriv
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Weltrade Benefits -->
+                <div class="space-y-8 reveal">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 bg-gradient-to-r from-weltrade to-blue-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-semibold text-weltrade">Why Choose Weltrade?</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex items-start p-6 glass rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+                            <div class="text-weltrade mr-6 text-3xl group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2">18+ Years Experience</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Industry-leading platform with proven track record.</p>
+                                <div class="mt-3 text-sm text-primary font-medium">
+                                    <i class="fas fa-award mr-1"></i>
+                                    Trusted by thousands
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-6 glass rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+                            <div class="text-weltrade mr-6 text-3xl group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2">Fast Withdrawals</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Process withdrawals in just 30 minutes.</p>
+                                <div class="mt-3 text-sm text-primary font-medium">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    Lightning fast processing
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-6 glass rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+                            <div class="text-weltrade mr-6 text-3xl group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2">Great Bonuses</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Up to 100% deposit bonuses available.</p>
+                                <div class="mt-3 text-sm text-primary font-medium">
+                                    <i class="fas fa-gift mr-1"></i>
+                                    Double your capital
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center pt-6">
+                        <a href="https://gowt.net/ib70176" target="_blank" class="animated-btn magnetic-btn bg-gradient-to-r from-weltrade to-blue-800 text-white py-4 px-8 rounded-xl font-semibold transition-all duration-300 shadow-xl hover:shadow-2xl inline-flex items-center group">
+                            <i class="fas fa-chart-line mr-2 group-hover:rotate-12 transition-transform duration-300"></i> Trade with Weltrade
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 reveal">
+                <div class="relative glass p-12 rounded-3xl overflow-hidden">
+                    <!-- Enhanced decorative elements -->
+                    <div class="absolute -top-20 -right-20 w-60 h-60 bg-primary/20 rounded-full blur-3xl float" style="animation-delay: 0s;"></div>
+                    <div class="absolute -bottom-32 -left-20 w-80 h-80 bg-deriv/20 rounded-full blur-3xl float" style="animation-delay: 3s;"></div>
+                    
+                    <div class="relative z-10 text-center max-w-4xl mx-auto">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-6">Ready to Start Your Trading Journey?</h3>
+                        <p class="mb-8 text-xl">Join millions of traders worldwide who trust our recommended brokers.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <a href="https://partners.deriv.com/rx?sidc=A68EB968-FA29-43C3-941B-9878D6690050&utm_campaign=dynamicworks&utm_medium=affiliate&utm_source=CU43698" target="_blank" class="animated-btn magnetic-btn bg-deriv text-white py-5 px-12 rounded-2xl font-semibold transition-all duration-300 shadow-2xl hover:shadow-3xl inline-flex items-center text-xl group pulse-cta">
+                                <i class="fas fa-rocket mr-3 group-hover:rotate-12 transition-transform duration-300"></i> Start with Deriv
+                            </a>
+                            <a href="https://gowt.net/ib70176" target="_blank" class="animated-btn magnetic-btn bg-gradient-to-r from-weltrade to-blue-800 text-white py-5 px-12 rounded-2xl font-semibold transition-all duration-300 shadow-2xl hover:shadow-3xl inline-flex items-center text-xl group pulse-cta">
+                                <i class="fas fa-chart-line mr-3 group-hover:rotate-12 transition-transform duration-300"></i> Start with Weltrade
+                            </a>
+                        </div>
+                        <p class="text-sm mt-6 text-gray-600 dark:text-gray-400">No credit card required. Start with free demo accounts.</p>
+                        
+                        <div class="mt-10">
+                            <a href="Trading Guide by Spike Forecaster.pdf" target="_blank" class="animated-btn magnetic-btn bg-gradient-to-r from-primary to-purple-600 text-white py-4 px-8 rounded-xl font-semibold transition-all duration-300 shadow-xl hover:shadow-2xl inline-flex items-center group">
+                                <i class="fas fa-download mr-2 group-hover:bounce transition-transform duration-300"></i> Download Free Trading Guide
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Social Media Section -->
+    <section class="py-12 scroll-mt-20 glass">
+        <div class="container mx-auto px-4">
+            <div class="reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 border-b-2 border-gradient-to-r from-primary to-deriv pb-4 flex items-center">
+                    <div class="relative mr-4">
+                        <i class="fas fa-share-alt text-primary text-2xl"></i>
+                        <div class="absolute inset-0 bg-primary/20 rounded-full blur-lg"></div>
+                    </div>
+                    Follow Spike Forecaster
+                </h2>
+            </div>
+            
+            <div class="glass p-10 rounded-3xl shadow-xl reveal">
+                <div class="text-center mb-10">
+                    <p class="text-xl max-w-4xl mx-auto leading-relaxed">Stay updated with our latest trading insights, market analysis, and educational content by following us on social media.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                    <!-- Enhanced Facebook -->
+                    <a href="https://www.facebook.com/profile.php?id=100088574876352" target="_blank" class="social-icon group transform transition-all duration-300 hover:-translate-y-4">
+                        <div class="glass rounded-2xl shadow-lg p-8 text-center hover:shadow-2xl transition-all duration-300 h-full flex flex-col justify-between relative overflow-hidden">
+                            <div class="w-16 h-16 bg-[#1877F2]/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fab fa-facebook text-4xl text-[#1877F2] group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-lg">Facebook</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 group-hover:text-white">Daily Tips</p>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Enhanced WhatsApp -->
+                    <a href="https://chat.whatsapp.com/Bs6rCtNQIOrEMXWZ1hYLT8" target="_blank" class="social-icon group transform transition-all duration-300 hover:-translate-y-4">
+                        <div class="glass rounded-2xl shadow-lg p-8 text-center hover:shadow-2xl transition-all duration-300 h-full flex flex-col justify-between relative overflow-hidden">
+                            <div class="w-16 h-16 bg-[#25D366]/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fab fa-whatsapp text-4xl text-[#25D366] group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-lg">WhatsApp</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 group-hover:text-white">Market Updates</p>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Enhanced Instagram -->
+                    <a href="https://instagram.com/Spike_Forecaster" target="_blank" class="social-icon group transform transition-all duration-300 hover:-translate-y-4">
+                        <div class="glass rounded-2xl shadow-lg p-8 text-center hover:shadow-2xl transition-all duration-300 h-full flex flex-col justify-between relative overflow-hidden">
+                            <div class="w-16 h-16 bg-gradient-to-r from-[#E4405F] to-[#FF6B6B] rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fab fa-instagram text-4xl text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-lg">Instagram</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 group-hover:text-white">Success Stories</p>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Enhanced YouTube -->
+                    <a href="#" target="_blank" class="social-icon group transform transition-all duration-300 hover:-translate-y-4">
+                        <div class="glass rounded-2xl shadow-lg p-8 text-center hover:shadow-2xl transition-all duration-300 h-full flex flex-col justify-between relative overflow-hidden">
+                            <div class="w-16 h-16 bg-[#FF0000]/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fab fa-youtube text-4xl text-[#FF0000] group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-lg">YouTube</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 group-hover:text-white">Video Tutorials</p>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Enhanced Telegram -->
+                    <a href="https://t.me/SpikeForecaster" target="_blank" class="social-icon group transform transition-all duration-300 hover:-translate-y-4">
+                        <div class="glass rounded-2xl shadow-lg p-8 text-center hover:shadow-2xl transition-all duration-300 h-full flex flex-col justify-between relative overflow-hidden">
+                            <div class="w-16 h-16 bg-[#0088cc]/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fab fa-telegram text-4xl text-[#0088cc] group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-lg">Telegram</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 group-hover:text-white">Signal Channel</p>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Enhanced LinkedIn -->
+                    <a href="#" target="_blank" class="social-icon group transform transition-all duration-300 hover:-translate-y-4">
+                        <div class="glass rounded-2xl shadow-lg p-8 text-center hover:shadow-2xl transition-all duration-300 h-full flex flex-col justify-between relative overflow-hidden">
+                            <div class="w-16 h-16 bg-[#0A66C2]/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fab fa-linkedin text-4xl text-[#0A66C2] group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-lg">LinkedIn</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 group-hover:text-white">Network</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer class="glass py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold flex items-center justify-center mb-4">
+                    <div class="relative mr-3">
+                        <i class="fas fa-chart-line text-primary text-2xl"></i>
+                        <div class="absolute inset-0 bg-primary/20 rounded-full blur-lg"></div>
+                    </div>
+                    <a href="https://chat.whatsapp.com/Bs6rCtNQIOrEMXWZ1hYLT8" class="hover:text-primary transition duration-300">SpikeForecaster</a>  
+                </h2>
+                <p class="text-lg mt-2">Learn trading fundamentals and start your journey.</p>
+                
+                <!-- Enhanced quick links -->
+                <div class="flex flex-wrap justify-center gap-6 mt-6">
+                    <a href="#intro" class="text-sm hover:text-primary transition duration-200 px-3 py-1 rounded-lg hover:bg-primary/10">Introduction</a>
+                    <a href="#basics" class="text-sm hover:text-primary transition duration-200 px-3 py-1 rounded-lg hover:bg-primary/10">Trading Basics</a>
+                    <a href="#strategies" class="text-sm hover:text-primary transition duration-200 px-3 py-1 rounded-lg hover:bg-primary/10">Strategies</a>
+                    <a href="#quiz" class="text-sm hover:text-primary transition duration-200 px-3 py-1 rounded-lg hover:bg-primary/10">Quiz</a>
+                    <a href="#broker-setup" class="text-sm hover:text-primary transition duration-200 px-3 py-1 rounded-lg hover:bg-primary/10">Broker Setup</a>
+                    <a href="#start-trading" class="text-sm hover:text-primary transition duration-200 px-3 py-1 rounded-lg hover:bg-primary/10">Start Trading</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-8 text-center text-sm">
+                <p class="mb-6 max-w-4xl mx-auto leading-relaxed">Trading involves risk and may not be suitable for all investors. Deriv and Weltrade offer complex derivatives and trading products. Please ensure you understand the risks before trading and only invest money you can afford to lose. Both brokers are regulated and offer various trading instruments and platforms.</p>
+                <p class="font-medium">© 2025 SpikeForecaster. All rights reserved. Deriv and Weltrade are registered trademarks of their respective owners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enhanced Back to top button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-gradient-to-r from-primary to-purple-600 text-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl opacity-0 transition-all duration-300 hover:scale-110 hover:shadow-2xl glow">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Enhanced JavaScript with modern functionality -->
+    <script>
+        // Dark mode detection (already included)
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Toast notification system
+        function showToast(message, type = 'info', duration = 3000) {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const iconMap = {
+                success: 'fas fa-check-circle text-green-500',
+                error: 'fas fa-times-circle text-red-500',
+                warning: 'fas fa-exclamation-triangle text-yellow-500',
+                info: 'fas fa-info-circle text-blue-500'
+            };
+            
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="${iconMap[type]} mr-3 text-xl"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            // Remove toast
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        // Enhanced Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Add rotation animation to hamburger icon
+            const icon = mobileMenuButton.querySelector('i');
+            icon.classList.toggle('rotate-90');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuButton.querySelector('i');
+                icon.classList.remove('rotate-90');
+            });
+        });
+        
+        // Enhanced Mobile dropdown toggle
+        const mobileDropdownButton = document.getElementById('mobile-dropdown-button');
+        const mobileSubmenu = document.getElementById('mobile-submenu');
+        
+        if (mobileDropdownButton && mobileSubmenu) {
+            mobileDropdownButton.addEventListener('click', () => {
+                mobileSubmenu.classList.toggle('open');
+                mobileDropdownButton.querySelector('i').classList.toggle('rotate-180');
+            });
+        }
+        
+        // Enhanced Scroll progress indicator
+        const scrollProgress = document.querySelector('.scroll-progress');
+        
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollPercentage = (scrollTop / windowHeight) * 100;
+            
+            scrollProgress.style.width = scrollPercentage + '%';
+            
+            // Show/hide back to top button with enhanced animation
+            const backToTopButton = document.getElementById('back-to-top');
+            if (scrollTop > 300) {
+                backToTopButton.style.opacity = '1';
+                backToTopButton.style.transform = 'scale(1)';
+            } else {
+                backToTopButton.style.opacity = '0';
+                backToTopButton.style.transform = 'scale(0.8)';
+            }
+            
+            // Highlight active section in side navigation
+            const sections = document.querySelectorAll('section[id]');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                
+                if (scrollTop >= sectionTop - 200 && scrollTop < sectionTop + sectionHeight - 200) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.section-nav-item div').forEach(item => {
+                item.classList.remove('bg-primary', 'scale-125');
+                item.classList.add('bg-gray-300', 'dark:bg-gray-700');
+                
+                if (item.getAttribute('data-section') === currentSection) {
+                    item.classList.remove('bg-gray-300', 'dark:bg-gray-700');
+                    item.classList.add('bg-primary', 'scale-125');
+                }
+            });
+        });
+        
+        // Enhanced Back to top button
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            showToast('Back to top!', 'success', 2000);
+        });
+        
+        // Enhanced Broker tabs
+        document.querySelectorAll('.broker-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                document.querySelectorAll('.broker-tab').forEach(t => {
+                    t.classList.remove('border-primary', 'text-primary', 'bg-primary/10', 'border-weltrade', 'text-weltrade', 'bg-weltrade/10');
+                    t.classList.add('border-transparent');
+                });
+                
+                // Add active class to clicked tab
+                const target = tab.getAttribute('data-target');
+                if (target === 'deriv') {
+                    tab.classList.add('border-primary', 'text-primary', 'bg-primary/10');
+                } else {
+                    tab.classList.add('border-weltrade', 'text-weltrade', 'bg-weltrade/10');
+                }
+                tab.classList.remove('border-transparent');
+                
+                // Hide all broker content
+                document.querySelectorAll('.broker-content').forEach(content => {
+                    content.classList.remove('active');
+                    content.classList.add('hidden');
+                });
+                
+                // Show selected broker content with animation
+                const targetContent = document.getElementById(target + '-content');
+                if (targetContent) {
+                    targetContent.classList.add('active');
+                    targetContent.classList.remove('hidden');
+                    targetContent.style.animation = 'fadeInUp 0.5s ease forwards';
+                }
+                
+                // Show toast notification
+                const brokerName = target.charAt(0).toUpperCase() + target.slice(1);
+                showToast(`Switched to ${brokerName} setup guide`, 'info', 2000);
+            });
+        });
+
+        // Enhanced Quiz functionality
+        const quizQuestions = [
+            {
+                question: "What is leverage in trading?",
+                options: [
+                    "A strategy to minimize profits",
+                    "Using borrowed funds to increase trading position size",
+                    "A type of trading platform",
+                    "A regulatory requirement for all traders"
+                ],
+                correctAnswer: 1,
+                explanation: "Leverage allows traders to control larger positions with smaller amounts of capital, amplifying both potential profits and losses."
+            },
+            {
+                question: "What is a stop loss order?",
+                options: [
+                    "An order to buy an asset when it reaches a certain price",
+                    "An order to limit potential losses by selling at a predetermined price",
+                    "A regulation that stops trading during market volatility",
+                    "An indicator that predicts market reversals"
+                ],
+                correctAnswer: 1,
+                explanation: "A stop loss order helps protect your capital by automatically closing a position when the price moves against you to a predetermined level."
+            },
+            {
+                question: "Which of these is NOT a common trading market?",
+                options: [
+                    "Forex (Foreign Exchange)",
+                    "Commodities",
+                    "Cryptocurrencies",
+                    "Intellectual Properties"
+                ],
+                correctAnswer: 3,
+                explanation: "While intellectual properties can be valuable assets, they are not typically traded in financial markets like forex, commodities, and cryptocurrencies."
+            },
+            {
+                question: "What does 'bull market' refer to?",
+                options: [
+                    "A market dominated by aggressive traders",
+                    "A market where prices are falling",
+                    "A market where prices are rising",
+                    "A market exclusively for commodity trading"
+                ],
+                correctAnswer: 2,
+                explanation: "A bull market describes a period of rising prices and investor optimism, while a bear market refers to falling prices."
+            },
+            {
+                question: "What is the recommended maximum risk per trade for proper risk management?",
+                options: [
+                    "1-2% of account balance",
+                    "10-15% of account balance",
+                    "25% of account balance",
+                    "50% of account balance"
+                ],
+                correctAnswer: 0,
+                explanation: "Professional traders typically risk only 1-2% of their account balance per trade to preserve capital and survive losing streaks."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = new Array(quizQuestions.length).fill(false);
+
+        const questionContainer = document.getElementById('question-container');
+        const optionsContainer = document.getElementById('options-container');
+        const resultContainer = document.getElementById('result-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const quizResults = document.getElementById('quiz-results');
+        const quizContainer = document.getElementById('quiz-container');
+        const scoreDisplay = document.getElementById('score-display');
+        const scoreMessage = document.getElementById('score-message');
+        const restartQuizBtn = document.getElementById('restart-quiz');
+
+        // Initialize quiz
+        function initializeQuiz() {
+            totalQuestionsEl.textContent = quizQuestions.length;
+            loadQuestion(0);
+            updateNavButtons();
+        }
+
+        // Enhanced Load question
+        function loadQuestion(index) {
+            const question = quizQuestions[index];
+            document.getElementById('question').textContent = question.question;
+            currentQuestionEl.textContent = index + 1;
+            
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option p-6 border-2 border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer hover:border-primary transition-all duration-300 flex items-center glass';
+                
+                if (answered[index] && optionIndex === question.correctAnswer) {
+                    optionElement.classList.add('bg-green-100', 'dark:bg-green-900/30', 'border-green-300', 'dark:border-green-700');
+                } else if (answered[index] && optionIndex === parseInt(localStorage.getItem(`quiz-answer-${index}`))) {
+                    if (optionIndex !== question.correctAnswer) {
+                        optionElement.classList.add('bg-red-100', 'dark:bg-red-900/30', 'border-red-300', 'dark:border-red-700');
+                    }
+                }
+                
+                optionElement.innerHTML = `
+                    <label class="flex items-center w-full cursor-pointer">
+                        <input type="radio" name="quiz-option" value="${optionIndex}" class="mr-4 h-5 w-5 text-primary" ${answered[index] && parseInt(localStorage.getItem(`quiz-answer-${index}`)) === optionIndex ? 'checked' : ''} ${answered[index] ? 'disabled' : ''}>
+                        <span class="text-lg">${option}</span>
+                    </label>
+                `;
+                optionsContainer.appendChild(optionElement);
+                
+                optionElement.addEventListener('click', () => {
+                    if (!answered[index]) {
+                        const radioInput = optionElement.querySelector('input[type="radio"]');
+                        radioInput.checked = true;
+                        checkAnswer(optionIndex);
+                    }
+                });
+            });
+            
+            // Clear any previous result message
+            resultContainer.innerHTML = '';
+            resultContainer.className = 'hidden mb-6 p-6 rounded-2xl';
+        }
+
+        // Enhanced Check answer
+        function checkAnswer(selectedIndex) {
+            const question = quizQuestions[currentQuestionIndex];
+            answered[currentQuestionIndex] = true;
+            localStorage.setItem(`quiz-answer-${currentQuestionIndex}`, selectedIndex);
+            
+            resultContainer.classList.remove('hidden');
+            
+            if (selectedIndex === question.correctAnswer) {
+                resultContainer.innerHTML = `
+                    <div class="glass p-6 rounded-xl border border-green-500/20">
+                        <p class="font-semibold text-green-600 dark:text-green-400 flex items-center text-lg mb-3">
+                            <i class="fas fa-check-circle mr-3 text-2xl"></i> Correct! Great job!
+                        </p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            <strong>Explanation:</strong> ${question.explanation}
+                        </p>
+                    </div>
+                `;
+                if (!localStorage.getItem(`quiz-correct-${currentQuestionIndex}`)) {
+                    localStorage.setItem(`quiz-correct-${currentQuestionIndex}`, 'true');
+                    score++;
+                }
+                showToast('Correct answer!', 'success', 2000);
+            } else {
+                resultContainer.innerHTML = `
+                    <div class="glass p-6 rounded-xl border border-red-500/20">
+                        <p class="font-semibold text-red-600 dark:text-red-400 flex items-center text-lg mb-3">
+                            <i class="fas fa-times-circle mr-3 text-2xl"></i> Incorrect
+                        </p>
+                        <p class="mb-3">The correct answer is: <strong>${question.options[question.correctAnswer]}</strong></p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            <strong>Explanation:</strong> ${question.explanation}
+                        </p>
+                    </div>
+                `;
+                localStorage.setItem(`quiz-correct-${currentQuestionIndex}`, 'false');
+                showToast('Try again next time!', 'error', 2000);
+            }
+            
+            // Disable all options
+            const options = document.querySelectorAll('.quiz-option input[type="radio"]');
+            options.forEach(option => {
+                option.disabled = true;
+            });
+            
+            // Highlight correct and incorrect answers
+            const optionElements = document.querySelectorAll('.quiz-option');
+            optionElements.forEach((option, index) => {
+                if (index === question.correctAnswer) {
+                    option.classList.add('bg-green-100', 'dark:bg-green-900/30', 'border-green-300', 'dark:border-green-700');
+                } else if (index === selectedIndex) {
+                    option.classList.add('bg-red-100', 'dark:bg-red-900/30', 'border-red-300', 'dark:border-red-700');
+                }
+            });
+            
+            updateNavButtons();
+            
+            // Auto advance to next question after a delay if not the last question
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    loadQuestion(currentQuestionIndex);
+                    updateNavButtons();
+                }, 2000);
+            }
+        }
+
+        // Enhanced Update navigation buttons
+        function updateNavButtons() {
+            prevBtn.disabled = currentQuestionIndex === 0;
+            prevBtn.classList.toggle('opacity-50', currentQuestionIndex === 0);
+            
+            if (currentQuestionIndex === quizQuestions.length - 1) {
+                if (answered.every(item => item)) {
+                    nextBtn.innerHTML = 'Finish Quiz <i class="fas fa-flag-checkered ml-2"></i>';
+                } else {
+                    nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right ml-2"></i>';
+                }
+            } else {
+                nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right ml-2"></i>';
+            }
+        }
+
+        // Navigation handlers
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+                updateNavButtons();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+                updateNavButtons();
+            } else if (answered.every(item => item)) {
+                showResults();
+            }
+        });
+
+        // Enhanced Show quiz results
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            quizResults.classList.remove('hidden');
+            
+            // Calculate score from localStorage
+            score = 0;
+            for (let i = 0; i < quizQuestions.length; i++) {
+                if (localStorage.getItem(`quiz-correct-${i}`) === 'true') {
+                    score++;
+                }
+            }
+            
+            scoreDisplay.textContent = `${score}/${quizQuestions.length}`;
+            
+            let messageClass = '';
+            let message = '';
+            
+            if (score === quizQuestions.length) {
+                messageClass = 'text-green-600 dark:text-green-400 border border-green-500/20';
+                message = '<i class="fas fa-trophy mr-2"></i> Perfect score! You\'re ready to start trading!';
+                showToast('Perfect score! Amazing!', 'success', 3000);
+            } else if (score >= quizQuestions.length * 0.7) {
+                messageClass = 'text-green-600 dark:text-green-400 border border-green-500/20';
+                message = '<i class="fas fa-thumbs-up mr-2"></i> Great job! You have a good understanding of trading basics.';
+                showToast('Great job!', 'success', 3000);
+            } else if (score >= quizQuestions.length * 0.5) {
+                messageClass = 'text-yellow-600 dark:text-yellow-400 border border-yellow-500/20';
+                message = '<i class="fas fa-exclamation-circle mr-2"></i> Good effort! Review some topics before you start trading.';
+                showToast('Good effort! Keep learning.', 'warning', 3000);
+            } else {
+                messageClass = 'text-red-600 dark:text-red-400 border border-red-500/20';
+                message = '<i class="fas fa-book mr-2"></i> You might need more study before starting to trade.';
+                showToast('Keep studying and try again!', 'info', 3000);
+            }
+            
+            scoreMessage.innerHTML = `<p class="${messageClass} glass p-6 rounded-xl">${message}</p>`;
+        }
+
+        // Enhanced Restart quiz
+        restartQuizBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = new Array(quizQuestions.length).fill(false);
+            
+            // Clear localStorage answers
+            for (let i = 0; i < quizQuestions.length; i++) {
+                localStorage.removeItem(`quiz-answer-${i}`);
+                localStorage.removeItem(`quiz-correct-${i}`);
+            }
+            
+            quizResults.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            loadQuestion(0);
+            updateNavButtons();
+            
+            showToast('Quiz restarted. Good luck!', 'info', 2000);
+        });
+
+        // Initialize quiz on page load
+        initializeQuiz();
+
+        // Enhanced Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // Adjust for header
+                        behavior: 'smooth'
+                    });
+                    
+                    // For mobile, close the menu after clicking
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuButton.querySelector('i');
+                        icon.classList.remove('rotate-90');
+                    }
+                    
+                    // Show toast for navigation
+                    const sectionName = targetElement.querySelector('h2')?.textContent || 'Section';
+                    showToast(`Navigated to ${sectionName}`, 'info', 2000);
+                }
+            });
+        });
+        
+        // Enhanced Reveal animations on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.reveal');
+            
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                
+                // If element is in viewport
+                if(position.top < window.innerHeight * 0.8 && position.bottom >= 0) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        // Parallax effect for hero section
+        function parallaxEffect() {
+            const parallaxElements = document.querySelectorAll('.parallax-element');
+            const scrolled = window.pageYOffset;
+            
+            parallaxElements.forEach(element => {
+                const rate = scrolled * -0.5;
+                element.style.transform = `translate3d(0, ${rate}px, 0)`;
+            });
+        }
+        
+        // Magnetic button effect
+        function magneticButtons() {
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mouseenter', function(e) {
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                btn.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    const moveX = x * 0.1;
+                    const moveY = y * 0.1;
+                    
+                    this.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.05)`;
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translate(0px, 0px) scale(1)';
+                });
+            });
+        }
+        
+        // Run enhanced functions
+        window.addEventListener('scroll', () => {
+            animateOnScroll();
+            parallaxEffect();
+        });
+        
+        window.addEventListener('load', () => {
+            animateOnScroll();
+            magneticButtons();
+            showToast('Welcome to SpikeForecaster!', 'info', 3000);
+        });
+        
+        // Enhanced Page load animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate hero section elements
+            const heroElements = document.querySelectorAll('.reveal');
+            heroElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Initialize magnetic effect for buttons
+            magneticButtons();
+        });
+        
+        // Add loading states for better UX
+        function addLoadingState(button) {
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner animate-spin mr-2"></i> Loading...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 2000);
+        }
+        
+        // Add to external links
+        document.querySelectorAll('a[target="_blank"]').forEach(link => {
+            link.addEventListener('click', function() {
+                const href = this.getAttribute('href');
+                if (href.includes('deriv.com')) {
+                    showToast('Opening Deriv...', 'info', 2000);
+                } else if (href.includes('gowt.net')) {
+                    showToast('Opening Weltrade...', 'info', 2000);
+                } else {
+                    showToast('Opening external link...', 'info', 2000);
+                }
+            });
+        });
+    </script>
+    <script type="text/javascript" src="https://js.partnershipsprogram.com/javascript.php?prefix=4CXFHJetZoqNhxmBqQyZL2Nd7ZgqdRLk&amp;media=3324&amp;campaign=1"></script>
+<!-- PushAlert Onsite Messaging -->
+<script type="text/javascript">
+    (function(d, t) {
+        var g = d.createElement(t),
+        s = d.getElementsByTagName(t)[0];
+        g.src = "https://cdn.inwebr.com/inwebr_c53c173a22ce7135b920385057d473c5.js";
+        s.parentNode.insertBefore(g, s);
+    }(document, "script"));
+</script>
+<!-- End PushAlert Onsite Messaging --></body>
+</html>
